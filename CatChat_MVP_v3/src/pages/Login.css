@@ -1,0 +1,143 @@
+/* === Pixel Login === */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--px-bg);
+  /* CRT scanline effect */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  animation: pixelBounce 2s steps(4) infinite;
+}
+
+.login-brand h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--px-pink);
+  text-shadow: 3px 3px 0px var(--px-pink-dark);
+  margin-bottom: 8px;
+}
+
+.login-brand p {
+  font-size: 12px;
+  color: var(--px-text-dim);
+}
+
+.login-box {
+  width: 100%;
+  max-width: 320px;
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow);
+  padding: 24px 20px;
+}
+
+.login-tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border: 2px solid var(--px-border);
+}
+
+.login-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: var(--px-bg);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--px-text-dim);
+  cursor: pointer;
+  transition: var(--px-transition);
+}
+
+.login-tab:first-child {
+  border-right: 2px solid var(--px-border);
+}
+
+.login-tab.active {
+  background: var(--px-pink);
+  color: var(--px-black);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-form input {
+  padding: 12px;
+  border: 2px solid var(--px-border);
+  background: var(--px-bg);
+  color: var(--px-text);
+  font-size: 14px;
+  outline: none;
+  transition: var(--px-transition);
+}
+
+.login-form input:focus {
+  border-color: var(--px-pink);
+}
+
+.login-form input::placeholder {
+  color: var(--px-text-dim);
+}
+
+.login-btn {
+  padding: 14px;
+  border: 2px solid var(--px-pink-dark);
+  background: var(--px-pink);
+  color: var(--px-black);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: var(--px-shadow-pink);
+  transition: var(--px-transition);
+}
+
+.login-btn:hover {
+  background: var(--px-pink-dark);
+}
+
+.login-btn:disabled {
+  background: var(--px-surface-2);
+  border-color: var(--px-border);
+  color: var(--px-text-dim);
+  box-shadow: none;
+  cursor: default;
+}
+
+.login-error {
+  font-size: 11px;
+  color: var(--px-red);
+  text-align: center;
+  padding: 8px;
+  border: 1px solid var(--px-red);
+  background: var(--px-red-bg);
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--px-text-dim);
+}

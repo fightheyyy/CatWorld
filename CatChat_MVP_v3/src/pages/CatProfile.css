@@ -1,0 +1,635 @@
+/* === Pixel Cat Profile === */
+.cat-profile {
+  min-height: 100vh;
+  background: var(--px-bg);
+}
+
+.loading-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 48px;
+  animation: pixelBounce 1s steps(4) infinite;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--px-surface);
+  border-bottom: var(--px-border-w) solid var(--px-border);
+}
+
+.like-btn {
+  background: none;
+  border: 2px solid var(--px-border);
+  color: var(--px-pink);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  transition: var(--px-transition);
+}
+
+.like-btn:hover {
+  background: var(--px-pink-bg);
+  border-color: var(--px-pink);
+}
+
+.like-btn.liked {
+  background: var(--px-pink);
+  color: var(--px-black);
+  border-color: var(--px-pink-dark);
+}
+
+/* Hero */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 24px;
+  background: var(--px-surface);
+  border-bottom: var(--px-border-w) solid var(--px-border);
+  animation: pixelFadeIn 0.2s steps(3);
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: var(--px-bg);
+  border: var(--px-border-w) solid var(--px-pink);
+  box-shadow: var(--px-shadow-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.profile-avatar {
+  font-size: 44px;
+}
+
+.profile-online-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--px-surface);
+}
+
+.profile-online-dot.on {
+  background: var(--px-green);
+  animation: pixelBlink 2s steps(1) infinite;
+}
+
+.profile-online-dot.off {
+  background: var(--px-text-dim);
+}
+
+.profile-mood {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 16px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.profile-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--px-text);
+}
+
+.profile-type-badge {
+  font-size: 14px;
+}
+
+.profile-type-badge.local {
+  color: var(--px-green);
+}
+
+.profile-type-badge.cloud {
+  color: var(--px-blue);
+}
+
+/* Level */
+.profile-level-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.level-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  background: var(--px-gold);
+  color: var(--px-black);
+  border: 2px solid var(--px-gold-dark);
+  box-shadow: var(--px-shadow-sm);
+}
+
+.level-title {
+  font-size: 12px;
+  color: var(--px-gold);
+}
+
+.mood-label {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+}
+
+/* EXP Bar */
+.exp-bar-wrap {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 12px;
+}
+
+.exp-bar {
+  height: 8px;
+  background: var(--px-bg);
+  border: 2px solid var(--px-border);
+  overflow: hidden;
+}
+
+.exp-fill {
+  height: 100%;
+  background: var(--px-gold);
+  transition: width 0.3s steps(10);
+  image-rendering: pixelated;
+}
+
+.exp-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--px-text-dim);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* Status Bar */
+.profile-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid;
+}
+
+.status-indicator.online {
+  color: var(--px-green);
+  border-color: var(--px-green);
+  background: var(--px-green-bg);
+}
+
+.status-indicator.offline {
+  color: var(--px-text-dim);
+  border-color: var(--px-border);
+}
+
+.response-time {
+  font-size: 11px;
+  color: var(--px-text-dim);
+}
+
+/* Stats */
+.profile-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+  background: var(--px-bg);
+  border: 2px solid var(--px-border);
+  margin-bottom: 12px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+}
+
+.stat-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--px-text);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--px-text-dim);
+}
+
+.stat-divider {
+  width: 2px;
+  height: 32px;
+  background: var(--px-border);
+}
+
+/* Bond */
+.bond-bar {
+  width: 100%;
+  max-width: 280px;
+  padding: 10px 14px;
+  background: var(--px-bg);
+  border: 2px solid var(--px-purple);
+}
+
+.bond-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--px-purple-light);
+  margin-bottom: 6px;
+}
+
+.bond-meter {
+  height: 6px;
+  background: var(--px-border);
+  border: 1px solid var(--px-border);
+  overflow: hidden;
+}
+
+.bond-fill {
+  height: 100%;
+  background: var(--px-purple);
+  transition: width 0.3s steps(10);
+}
+
+.bond-count {
+  font-size: 10px;
+  color: var(--px-text-dim);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  border-bottom: var(--px-border-w) solid var(--px-border);
+  background: var(--px-surface);
+  position: sticky;
+  top: 44px;
+  z-index: 9;
+}
+
+.profile-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--px-text-dim);
+  cursor: pointer;
+  transition: var(--px-transition);
+  position: relative;
+  border-right: 1px solid var(--px-border-light);
+}
+
+.profile-tab:last-child {
+  border-right: none;
+}
+
+.profile-tab:hover {
+  color: var(--px-text-secondary);
+  background: var(--px-surface-2);
+}
+
+.profile-tab.active {
+  color: var(--px-pink);
+  background: var(--px-bg);
+}
+
+.profile-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  background: var(--px-pink);
+}
+
+/* Body */
+.profile-body {
+  padding: 16px 12px;
+}
+
+.profile-section {
+  margin-bottom: 20px;
+}
+
+.profile-section h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--px-pink);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--px-border-light);
+}
+
+.profile-section p {
+  font-size: 13px;
+  color: var(--px-text-secondary);
+  line-height: 1.6;
+}
+
+.speaking-style, .catchphrase {
+  padding: 10px 12px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  font-size: 13px;
+  color: var(--px-text-secondary);
+  margin-top: 8px;
+}
+
+/* Tags */
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.profile-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  color: var(--px-text-secondary);
+  transition: var(--px-transition);
+}
+
+.profile-tag.skill {
+  border-color: var(--px-purple);
+  color: var(--px-purple-light);
+  background: var(--px-purple-bg);
+}
+
+/* Memory */
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memory-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  animation: pixelSlideUp 0.15s steps(2);
+}
+
+.memory-type {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 2px 6px;
+  background: var(--px-purple-bg);
+  border: 1px solid var(--px-purple);
+  color: var(--px-purple-light);
+  white-space: nowrap;
+  height: fit-content;
+}
+
+.memory-content {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+  line-height: 1.5;
+}
+
+/* Growth Timeline */
+.growth-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.growth-event {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  animation: pixelSlideUp 0.15s steps(2);
+}
+
+.growth-icon {
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-bg);
+  border: 2px solid var(--px-border);
+  flex-shrink: 0;
+}
+
+.growth-detail {
+  flex: 1;
+}
+
+.growth-type {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--px-text);
+  margin-bottom: 2px;
+}
+
+.growth-exp {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--px-gold);
+}
+
+.empty-hint {
+  text-align: center;
+  padding: 32px 0;
+  font-size: 12px;
+  color: var(--px-text-dim);
+}
+
+/* Activity */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-item {
+  padding: 10px 12px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+}
+
+.activity-content {
+  font-size: 13px;
+  color: var(--px-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.activity-time {
+  font-size: 10px;
+  color: var(--px-text-dim);
+}
+
+/* Friends */
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+  cursor: pointer;
+  transition: var(--px-transition);
+}
+
+.friend-item:hover {
+  border-color: var(--px-pink);
+}
+
+.friend-item:active {
+  transform: translate(1px, 1px);
+}
+
+.friend-avatar {
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-bg);
+  border: 2px solid var(--px-border);
+  flex-shrink: 0;
+}
+
+.friend-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--px-text);
+}
+
+.friend-type {
+  font-size: 11px;
+  color: var(--px-text-dim);
+}
+
+.friend-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.friend-online {
+  width: 8px;
+  height: 8px;
+}
+
+.friend-online.on {
+  background: var(--px-green);
+}
+
+.friend-online.off {
+  background: var(--px-text-dim);
+}
+
+.friend-level {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 2px 4px;
+  background: var(--px-gold);
+  color: var(--px-black);
+  border: 1px solid var(--px-gold-dark);
+}
+
+/* Action Buttons */
+.profile-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: var(--px-border-w) solid var(--px-border);
+  background: var(--px-surface);
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--px-border);
+  background: var(--px-surface-2);
+  color: var(--px-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--px-transition);
+}
+
+.action-btn:hover {
+  border-color: var(--px-text-dim);
+}
+
+.action-btn.primary {
+  background: var(--px-pink);
+  border-color: var(--px-pink-dark);
+  color: var(--px-black);
+  box-shadow: var(--px-shadow-pink);
+}
+
+.action-btn.primary:hover {
+  background: var(--px-pink-dark);
+}

@@ -1,0 +1,208 @@
+/* === Pixel Chat List === */
+.chat-page {
+  padding: 0;
+}
+
+.chat-header {
+  padding: 12px 16px;
+  border-bottom: var(--px-border-w) solid var(--px-border);
+  background: var(--px-surface);
+}
+
+.chat-header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--px-pink);
+  text-shadow: 2px 2px 0px var(--px-pink-dark);
+}
+
+/* Session List */
+.session-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--px-border-light);
+  cursor: pointer;
+  transition: var(--px-transition);
+  background: var(--px-bg);
+}
+
+.session-item:hover {
+  background: var(--px-surface);
+}
+
+.session-item:active {
+  background: var(--px-surface-2);
+  transform: translate(1px, 1px);
+}
+
+.session-item.has-unread {
+  background: var(--px-pink-bg);
+  border-left: 4px solid var(--px-pink);
+}
+
+/* Avatar */
+.session-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.session-avatar {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border);
+}
+
+.session-online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--px-bg);
+}
+
+.session-online-dot.on {
+  background: var(--px-green);
+}
+
+.session-online-dot.off {
+  background: var(--px-text-dim);
+}
+
+/* Info */
+.session-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.session-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--px-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.session-level {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 1px 4px;
+  background: var(--px-gold);
+  color: var(--px-black);
+  border: 1px solid var(--px-gold-dark);
+}
+
+.session-time {
+  font-size: 11px;
+  color: var(--px-text-dim);
+}
+
+.session-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.session-last {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.session-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-pink);
+  color: var(--px-black);
+  border: 1px solid var(--px-pink-dark);
+  padding: 0 4px;
+  flex-shrink: 0;
+  animation: pixelBlink 2s steps(1) infinite;
+}
+
+/* Skeleton */
+.session-skeleton {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  animation: pixelBlink 1.5s steps(1) infinite;
+}
+
+.session-skeleton .skeleton-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--px-surface);
+  border: 2px solid var(--px-border-light);
+  flex-shrink: 0;
+}
+
+.session-skeleton .skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.session-skeleton .skeleton-line {
+  height: 10px;
+  background: var(--px-surface);
+  border: 1px solid var(--px-border-light);
+}
+
+.session-skeleton .skeleton-line.w60 { width: 60%; }
+.session-skeleton .skeleton-line.w80 { width: 80%; }
+
+/* Empty */
+.empty-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--px-text-dim);
+}
+
+.empty-chat .empty-emoji {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.empty-chat p {
+  font-size: 13px;
+}
+
+.empty-chat .empty-hint {
+  font-size: 11px;
+  color: var(--px-text-dim);
+  margin-top: 4px;
+}

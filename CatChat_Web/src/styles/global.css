@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap');
+
+/* ═══════════════════════════════════════
+   8-BIT CAT KINGDOM — Design System
+   ═══════════════════════════════════════ */
+
+:root {
+  /* Background layers */
+  --bg-deep: #0a0a1a;
+  --bg-space: #0f0f23;
+  --bg-panel: #161630;
+  --bg-window: #1c1c3a;
+  --bg-window-light: #242450;
+  --bg-hover: #2a2a55;
+
+  /* Border palette */
+  --border-gold: #f0c040;
+  --border-gold-light: #f8e888;
+  --border-gold-dark: #a08020;
+  --border-subtle: #2a2a55;
+
+  /* Text */
+  --text-primary: #f0f0f0;
+  --text-secondary: #8888bb;
+  --text-dim: #555580;
+  --text-gold: #f0c040;
+
+  /* Accent colors */
+  --accent-pink: #ff6b9d;
+  --accent-green: #50fa7b;
+  --accent-cyan: #8be9fd;
+  --accent-orange: #ffb86c;
+  --accent-purple: #bd93f9;
+  --accent-red: #ff5555;
+  --accent-yellow: #f1fa8c;
+
+  /* Cat type colors */
+  --cat-local: #50fa7b;
+  --cat-cloud: #8be9fd;
+
+  /* Pixel unit */
+  --px: 3px;
+
+  /* Fonts */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-cn: 'DotGothic16', 'Microsoft YaHei', sans-serif;
+
+  /* Sizing */
+  --nav-height: 64px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-cn);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img, canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--border-gold-light);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-gold-dark);
+  border: 2px solid var(--bg-panel);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-gold);
+}
+
+/* ── Pixel Window (RPG Dialog Box) ── */
+.pixel-window {
+  position: relative;
+  background: var(--bg-window);
+  padding: 20px;
+  border: var(--px) solid var(--border-gold);
+  box-shadow:
+    0 0 0 var(--px) var(--bg-deep),
+    inset 0 0 0 var(--px) var(--border-gold-dark),
+    inset 0 0 0 calc(var(--px) * 2) var(--bg-window);
+}
+
+.pixel-window::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--px) * -2);
+  border: var(--px) solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.pixel-window-title {
+  position: absolute;
+  top: calc(var(--px) * -4);
+  left: 16px;
+  background: var(--bg-window);
+  padding: 2px 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--border-gold);
+  letter-spacing: 1px;
+  border: var(--px) solid var(--border-gold);
+}
+
+/* ── Pixel Button ── */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--bg-deep);
+  background: var(--border-gold);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s;
+  letter-spacing: 0.5px;
+  box-shadow:
+    calc(var(--px)) calc(var(--px)) 0 var(--border-gold-dark),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--bg-deep);
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    calc(var(--px) + 1px) calc(var(--px) + 1px) 0 var(--border-gold-dark),
+    calc(var(--px) * 2 + 1px) calc(var(--px) * 2 + 1px) 0 var(--bg-deep);
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    1px 1px 0 var(--border-gold-dark);
+}
+
+.pixel-btn--secondary {
+  background: var(--bg-window-light);
+  color: var(--text-primary);
+  border: var(--px) solid var(--border-gold);
+  box-shadow:
+    calc(var(--px)) calc(var(--px)) 0 var(--bg-deep);
+}
+
+.pixel-btn--small {
+  padding: 8px 16px;
+  font-size: 9px;
+}
+
+/* ── Pixel Tag ── */
+.pixel-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  border: 2px solid;
+}
+
+.pixel-tag--local {
+  color: var(--cat-local);
+  border-color: var(--cat-local);
+  background: rgba(80, 250, 123, 0.1);
+}
+
+.pixel-tag--cloud {
+  color: var(--cat-cloud);
+  border-color: var(--cat-cloud);
+  background: rgba(139, 233, 253, 0.1);
+}
+
+/* ── Scanline Overlay ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* ── Starfield ── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100vh); }
+}
+
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 0;
+}
+
+/* ── Pixel Divider ── */
+.pixel-divider {
+  height: var(--px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-gold) 0,
+    var(--border-gold) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  margin: 24px 0;
+}
+
+/* ── Coin Display ── */
+.coin-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-orange);
+  border: 2px solid var(--border-gold);
+  border-radius: 50%;
+  position: relative;
+}
+
+.coin-icon::after {
+  content: '¢';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: bold;
+  color: var(--bg-deep);
+}
+
+/* ── Level Bar ── */
+.level-bar {
+  height: 8px;
+  background: var(--bg-deep);
+  border: 2px solid var(--border-gold-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.level-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+  transition: width 0.5s ease;
+}
+
+/* ── Online Indicator ── */
+.online-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  display: inline-block;
+  animation: blink-dot 2s infinite;
+}
+
+.offline-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--text-dim);
+  display: inline-block;
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Typography ── */
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.text-gold {
+  color: var(--border-gold);
+}
+
+.text-pink {
+  color: var(--accent-pink);
+}
+
+.text-green {
+  color: var(--accent-green);
+}
+
+.text-cyan {
+  color: var(--accent-cyan);
+}
+
+.text-dim {
+  color: var(--text-secondary);
+}
+
+/* ── Animations ── */
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pixel-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px var(--border-gold), 0 0 16px rgba(240, 192, 64, 0.3); }
+  50% { text-shadow: 0 0 16px var(--border-gold), 0 0 32px rgba(240, 192, 64, 0.5); }
+}
+
+.animate-bounce {
+  animation: pixel-bounce 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: pixel-fade-in 0.4s ease-out;
+}

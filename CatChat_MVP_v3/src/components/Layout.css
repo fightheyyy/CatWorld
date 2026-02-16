@@ -1,0 +1,95 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--px-bg);
+  position: relative;
+}
+
+.layout-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* === Pixel Tab Bar === */
+.tab-bar {
+  display: flex;
+  background: var(--px-surface);
+  border-top: var(--px-border-w) solid var(--px-border);
+  padding: 0;
+  position: relative;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scanline effect on tab bar */
+.tab-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.05) 2px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+  pointer-events: none;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 6px;
+  color: var(--px-text-dim);
+  text-decoration: none;
+  font-size: 10px;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: -0.5px;
+  transition: var(--px-transition);
+  position: relative;
+  border-right: 1px solid var(--px-border-light);
+}
+
+.tab-item:last-child {
+  border-right: none;
+}
+
+.tab-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-item span {
+  font-size: 8px;
+}
+
+.tab-item:hover {
+  color: var(--px-text-secondary);
+  background: var(--px-surface-2);
+}
+
+.tab-item.active {
+  color: var(--px-pink);
+  background: var(--px-bg-light);
+}
+
+/* Active indicator - pixel style top border */
+.tab-item.active::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  background: var(--px-pink);
+}

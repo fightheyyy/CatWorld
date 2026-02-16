@@ -1,0 +1,109 @@
+# ==============================
+# Node / TypeScript
+# ==============================
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# ==============================
+# Python
+# ==============================
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+pylibs/
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.xiaoba/
+
+# ==============================
+# Database
+# ==============================
+*.db
+*.db-wal
+*.db-shm
+
+# ==============================
+# Logs
+# ==============================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==============================
+# Runtime / Generated
+# ==============================
+workspace/
+extracted/
+files/
+audit/
+*.tmp
+*.temp
+*.bak
+.cache/
+
+# ==============================
+# Uploads
+# ==============================
+uploads/
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Editor / IDE
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.local
+
+# ==============================
+# Claude Code
+# ==============================
+.claude/
+
+# ==============================
+# Deploy artifacts
+# ==============================
+deploy/tenants/
+tenants/*/data/
+tenants/*/.env
+tenants/*/runtime.json
+
+# ==============================
+# PDF / generated docs
+# ==============================
+pdfs/
+docs/ppt/*.pptx

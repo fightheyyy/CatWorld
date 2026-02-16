@@ -1,0 +1,130 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  padding: 32px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.login-title {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: var(--border-gold);
+  letter-spacing: 4px;
+  margin: 0;
+  text-shadow: 2px 2px 0 var(--border-gold-dark);
+}
+
+.login-subtitle {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+  margin: 0 0 4px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.field-input {
+  padding: 12px 14px;
+  background: var(--bg-deep);
+  border: 2px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-cn);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field-input:focus {
+  border-color: var(--border-gold);
+}
+
+.field-input::placeholder {
+  color: var(--text-dim);
+}
+
+.login-error {
+  font-family: var(--font-cn);
+  font-size: 13px;
+  color: var(--accent-red);
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(255, 85, 85, 0.1);
+  border: 1px solid var(--accent-red);
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 12px !important;
+  padding: 14px 24px !important;
+}
+
+.login-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.login-switch {
+  font-family: var(--font-cn);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.login-switch button {
+  background: none;
+  border: none;
+  color: var(--accent-cyan);
+  font-family: var(--font-cn);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+}
+
+.login-switch button:hover {
+  color: var(--border-gold-light);
+}

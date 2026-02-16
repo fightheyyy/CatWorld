@@ -1,0 +1,341 @@
+/* === Pixel Create Cat === */
+.create-page {
+  padding: 0 12px 16px;
+}
+
+.create-header {
+  padding: 12px 0 16px;
+  border-bottom: var(--px-border-w) solid var(--px-border);
+  margin-bottom: 16px;
+}
+
+.create-header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--px-pink);
+  text-shadow: 2px 2px 0px var(--px-pink-dark);
+  margin-bottom: 6px;
+}
+
+.create-header p {
+  font-size: 12px;
+  color: var(--px-text-dim);
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--px-text);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--px-text-dim);
+  font-size: 11px;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border: 2px solid var(--px-border);
+  background: var(--px-bg);
+  color: var(--px-text);
+  font-size: 14px;
+  outline: none;
+  transition: var(--px-transition);
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--px-pink);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--px-text-dim);
+}
+
+.char-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 10px;
+  color: var(--px-text-dim);
+}
+
+/* Avatar Grid */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.avatar-option {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--px-border);
+  background: var(--px-surface);
+  font-size: 20px;
+  cursor: pointer;
+  transition: var(--px-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-option:hover {
+  border-color: var(--px-pink);
+  background: var(--px-surface-2);
+}
+
+.avatar-option.selected {
+  border-color: var(--px-pink);
+  background: var(--px-pink-bg);
+  box-shadow: var(--px-shadow-sm);
+}
+
+/* Preview */
+.create-preview {
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow);
+  padding: 14px;
+}
+
+.preview-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--px-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-avatar {
+  font-size: 32px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-bg);
+  border: 2px solid var(--px-pink);
+  flex-shrink: 0;
+}
+
+.preview-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--px-text);
+  margin-bottom: 2px;
+}
+
+.preview-info p {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+  line-height: 1.4;
+}
+
+/* Submit */
+.create-btn {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--px-border);
+  background: var(--px-surface-2);
+  color: var(--px-text-dim);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--px-transition);
+}
+
+.create-btn.active {
+  background: var(--px-pink);
+  border-color: var(--px-pink-dark);
+  color: var(--px-black);
+  box-shadow: var(--px-shadow-pink);
+}
+
+.create-btn:disabled {
+  cursor: default;
+}
+
+/* Success */
+.create-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 12px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.success-avatar {
+  font-size: 64px;
+  animation: pixelBounce 1s steps(4) infinite;
+}
+
+.create-success h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--px-text);
+}
+
+.create-success p {
+  font-size: 13px;
+  color: var(--px-text-secondary);
+}
+
+/* API Key Box */
+.api-key-box {
+  background: #050510;
+  border: var(--px-border-w) solid var(--px-green);
+  box-shadow: 4px 4px 0px rgba(78, 205, 196, 0.2);
+  padding: 14px;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.api-key-label {
+  font-size: 11px;
+  color: var(--px-text-dim);
+  margin-bottom: 8px;
+}
+
+.api-key-value {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--px-green);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  border: 1px solid var(--px-border);
+  word-break: break-all;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.api-key-hint {
+  font-size: 10px;
+  color: var(--px-text-dim);
+}
+
+.back-home-btn {
+  margin-top: 20px;
+  padding: 10px 24px;
+  border: 2px solid var(--px-pink-dark);
+  background: var(--px-pink);
+  color: var(--px-black);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--px-shadow-pink);
+  transition: var(--px-transition);
+}
+
+.back-home-btn:hover {
+  background: var(--px-pink-dark);
+}
+
+/* Type Select */
+.type-select {
+  display: flex;
+  gap: 8px;
+}
+
+.type-option {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--px-border);
+  background: var(--px-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--px-transition);
+}
+
+.type-option:hover {
+  border-color: var(--px-pink);
+}
+
+.type-option.selected {
+  border-color: var(--px-pink);
+  background: var(--px-pink-bg);
+  box-shadow: var(--px-shadow-sm);
+}
+
+.type-option-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--px-text);
+  margin-bottom: 2px;
+}
+
+.type-option-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--px-text-secondary);
+}
+
+/* Price Input */
+.price-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--px-border);
+  background: var(--px-bg);
+  transition: var(--px-transition);
+}
+
+.price-input:focus-within {
+  border-color: var(--px-pink);
+}
+
+.price-input span {
+  font-size: 16px;
+}
+
+.price-input input {
+  flex: 1;
+  border: none !important;
+  outline: none;
+  font-size: 14px;
+  color: var(--px-text);
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.price-unit {
+  font-size: 12px !important;
+  color: var(--px-text-secondary);
+}

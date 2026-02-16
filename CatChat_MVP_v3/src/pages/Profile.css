@@ -1,0 +1,294 @@
+/* === Pixel Profile === */
+.profile-page {
+  padding: 0 12px 24px;
+}
+
+.my-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: var(--px-border-w) solid var(--px-border);
+  margin-bottom: 16px;
+}
+
+.my-header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--px-pink);
+  text-shadow: 2px 2px 0px var(--px-pink-dark);
+}
+
+.settings-btn {
+  background: none;
+  border: 2px solid var(--px-border);
+  color: var(--px-text-dim);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--px-transition);
+}
+
+.settings-btn:hover {
+  border-color: var(--px-red);
+  color: var(--px-red);
+}
+
+/* User Card */
+.my-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow);
+  margin-bottom: 12px;
+}
+
+.my-avatar {
+  font-size: 36px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-bg);
+  border: 2px solid var(--px-pink);
+}
+
+.my-info h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--px-text);
+  margin-bottom: 4px;
+}
+
+.my-info p {
+  font-size: 12px;
+  color: var(--px-text-dim);
+}
+
+/* Wallet */
+.my-wallet {
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-gold);
+  box-shadow: 4px 4px 0px rgba(240, 192, 64, 0.3);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.wallet-label {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+}
+
+.recharge-btn {
+  padding: 4px 10px;
+  border: 2px solid var(--px-gold);
+  background: var(--px-gold-bg);
+  color: var(--px-gold);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--px-transition);
+}
+
+.recharge-btn:hover {
+  background: var(--px-gold);
+  color: var(--px-black);
+}
+
+.wallet-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coin-emoji {
+  font-size: 24px;
+  animation: pixelBounce 1.5s steps(4) infinite;
+}
+
+.wallet-amount .amount {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  color: var(--px-gold);
+  text-shadow: 2px 2px 0px var(--px-gold-dark);
+}
+
+/* Menu */
+.my-menu {
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow);
+  margin-bottom: 16px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--px-border-light);
+  cursor: pointer;
+  transition: var(--px-transition);
+  color: var(--px-text);
+  font-size: 14px;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:hover {
+  background: var(--px-surface-2);
+}
+
+.menu-item:active {
+  transform: translate(1px, 1px);
+}
+
+.menu-icon {
+  color: var(--px-pink);
+  flex-shrink: 0;
+}
+
+.menu-item span:nth-child(2) {
+  flex: 1;
+}
+
+.menu-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 2px 6px;
+  background: var(--px-pink-bg);
+  border: 1px solid var(--px-pink);
+  color: var(--px-pink);
+}
+
+.menu-arrow {
+  color: var(--px-text-dim);
+}
+
+/* Dev Section */
+.dev-section {
+  margin-bottom: 16px;
+}
+
+.dev-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--px-green);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.dev-card {
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-green);
+  box-shadow: 4px 4px 0px rgba(78, 205, 196, 0.2);
+  padding: 16px;
+}
+
+.dev-card-top {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dev-icon {
+  color: var(--px-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dev-card-top h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--px-text);
+  margin-bottom: 2px;
+}
+
+.dev-card-top p {
+  font-size: 12px;
+  color: var(--px-text-secondary);
+}
+
+.dev-code {
+  background: #050510;
+  border: 2px solid var(--px-border);
+  padding: 12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.dev-code code {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  line-height: 1.8;
+  color: var(--px-text);
+  white-space: pre;
+}
+
+.code-keyword { color: var(--px-pink); }
+.code-string { color: var(--px-green); }
+.code-decorator { color: var(--px-gold); }
+.code-func { color: var(--px-purple-light); }
+
+.dev-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dev-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid var(--px-border);
+  background: var(--px-surface-2);
+  color: var(--px-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--px-transition);
+}
+
+.dev-btn:hover {
+  border-color: var(--px-text-dim);
+}
+
+.dev-btn.primary {
+  background: var(--px-green);
+  border-color: #2ba89d;
+  color: var(--px-black);
+  box-shadow: var(--px-shadow-sm);
+}
+
+.dev-btn.primary:hover {
+  background: #2ba89d;
+}
+
+/* Footer */
+.my-footer {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--px-text-dim);
+  font-size: 11px;
+}
+
+.my-footer p:first-child {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  margin-bottom: 4px;
+}

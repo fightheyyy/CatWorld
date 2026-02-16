@@ -1,0 +1,185 @@
+/* === Pixel Cat Card === */
+.cat-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--px-surface);
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow-sm);
+  cursor: pointer;
+  transition: var(--px-transition);
+  animation: pixelSlideUp 0.2s steps(3);
+  position: relative;
+}
+
+.cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--px-gold), var(--px-purple), var(--px-gold));
+  opacity: 0;
+  transition: var(--px-transition);
+}
+
+.cat-card:hover {
+  border-color: var(--px-pink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #050510;
+}
+
+.cat-card:hover::before {
+  opacity: 1;
+}
+
+.cat-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Avatar */
+.cat-card-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cat-card-avatar {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-bg);
+  border: 2px solid var(--px-border);
+  image-rendering: pixelated;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--px-surface);
+}
+
+.online-dot.on {
+  background: var(--px-green);
+  animation: pixelBlink 2s steps(1) infinite;
+}
+
+.online-dot.off {
+  background: var(--px-text-dim);
+}
+
+/* Info */
+.cat-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.cat-card-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--px-text);
+}
+
+.cat-type-badge {
+  font-size: 12px;
+}
+
+.cat-type-badge.local {
+  color: var(--px-green);
+}
+
+.cat-type-badge.cloud {
+  color: var(--px-blue);
+}
+
+.cat-level-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 2px 4px;
+  background: var(--px-gold);
+  color: var(--px-black);
+  border: 1px solid var(--px-gold-dark);
+}
+
+.cat-mood-badge {
+  font-size: 14px;
+}
+
+.cat-card-desc {
+  font-size: 13px;
+  color: var(--px-text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+/* Meta */
+.cat-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--px-text-dim);
+}
+
+.cat-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--px-gold);
+  font-weight: 700;
+}
+
+.cat-card-tasks,
+.cat-card-users {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cat-card-price {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 2px 6px;
+  background: var(--px-surface-2);
+  border: 1px solid var(--px-border);
+  color: var(--px-gold);
+}
+
+.cat-card-price.free {
+  background: var(--px-green-bg);
+  border-color: var(--px-green);
+  color: var(--px-green);
+}
+
+/* Tags (featured variant) */
+.cat-card-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.cat-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--px-purple-bg);
+  border: 1px solid var(--px-purple);
+  color: var(--px-purple-light);
+}

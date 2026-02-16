@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  /* === Black-Gold Pixel Palette (aligned with CatChat Web) === */
+  --px-black: #0a0a1a;
+  --px-dark: #161630;
+  --px-mid: #2a2a55;
+  --px-light: #555580;
+  --px-white: #f0f0f0;
+  --px-cream: #f0e6c8;
+
+  /* Primary: pixel gold */
+  --px-pink: #f0c040;
+  --px-pink-dark: #a08020;
+  --px-pink-light: #f8e888;
+  --px-pink-bg: rgba(240, 192, 64, 0.1);
+
+  /* Secondary: pixel cyan */
+  --px-purple: #8be9fd;
+  --px-purple-dark: #5bb8cc;
+  --px-purple-light: #b0f0ff;
+  --px-purple-bg: rgba(139, 233, 253, 0.1);
+
+  /* Accent: pixel gold (same as primary for consistency) */
+  --px-gold: #f0c040;
+  --px-gold-dark: #a08020;
+  --px-gold-bg: rgba(240, 192, 64, 0.12);
+
+  /* Status colors */
+  --px-green: #50fa7b;
+  --px-green-bg: rgba(80, 250, 123, 0.12);
+  --px-red: #ff5555;
+  --px-red-bg: rgba(255, 85, 85, 0.12);
+  --px-blue: #8be9fd;
+  --px-yellow: #f1fa8c;
+
+  /* Surfaces — deep space */
+  --px-bg: #0a0a1a;
+  --px-bg-light: #0f0f23;
+  --px-surface: #161630;
+  --px-surface-2: #1c1c3a;
+  --px-surface-hover: #242450;
+
+  /* Text */
+  --px-text: #f0f0f0;
+  --px-text-secondary: #8888bb;
+  --px-text-dim: #555580;
+
+  /* Borders */
+  --px-border: #2a2a55;
+  --px-border-light: #1c1c3a;
+  --px-border-highlight: #f0c040;
+
+  /* Pixel-specific */
+  --px-pixel: 3px;
+  --px-border-w: 3px;
+  --px-radius: 0px;
+  --px-shadow: 4px 4px 0px #050510;
+  --px-shadow-sm: 2px 2px 0px #050510;
+  --px-shadow-pink: 4px 4px 0px #a08020;
+  --px-shadow-purple: 4px 4px 0px #3a7a8a;
+  --px-shadow-inset: inset 2px 2px 0px rgba(240, 192, 64, 0.08);
+
+  /* Coin */
+  --px-coin: #f0c040;
+
+  /* Transitions - snappy, not smooth */
+  --px-transition: 0.1s steps(2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'DotGothic16', 'Silkscreen', monospace;
+  background: var(--px-bg);
+  color: var(--px-text);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  height: 100%;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Pixel scrollbar — gold themed */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--px-bg);
+  border-left: 2px solid var(--px-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--px-gold-dark);
+  border: 2px solid var(--px-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--px-gold);
+}
+
+/* === Pixel Utility Animations === */
+@keyframes pixelBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pixelBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pixelSlideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pixelFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pixelGlow {
+  0%, 100% { box-shadow: var(--px-shadow), 0 0 8px rgba(240, 192, 64, 0.3); }
+  50% { box-shadow: var(--px-shadow), 0 0 16px rgba(240, 192, 64, 0.6); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 8px var(--px-gold), 0 0 16px rgba(240, 192, 64, 0.3); }
+  50% { text-shadow: 0 0 16px var(--px-gold), 0 0 32px rgba(240, 192, 64, 0.5); }
+}
+
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+/* Pixel text heading font */
+.px-heading {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: -0.5px;
+}
+
+/* Selection — gold */
+::selection {
+  background: var(--px-gold);
+  color: var(--px-black);
+}
+
+/* Focus — gold */
+:focus-visible {
+  outline: 3px solid var(--px-gold);
+  outline-offset: 2px;
+}
+
+/* Buttons base */
+button {
+  font-family: 'DotGothic16', 'Silkscreen', monospace;
+  cursor: pointer;
+  border-radius: 0 !important;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
+input, textarea {
+  font-family: 'DotGothic16', 'Silkscreen', monospace;
+  border-radius: 0 !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Pixel border utility */
+.px-box {
+  border: var(--px-border-w) solid var(--px-border);
+  box-shadow: var(--px-shadow);
+  background: var(--px-surface);
+}
+
+/* Pixel divider — gold dashed */
+.px-divider {
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--px-gold) 0px,
+    var(--px-gold) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* Scanline overlay (global) */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
